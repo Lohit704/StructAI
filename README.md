@@ -50,6 +50,12 @@ To check the backend configuration, open http://localhost:3000/api/health. It re
 
 ## Deploy
 
+### Netlify
+
+The repo includes a `netlify.toml`. The frontend in `public/` is served by Netlify's CDN, and the Express backend runs on a Netlify Server (`netlify/server/index.mjs`) for `/api/*`. Netlify AI Gateway provides Gemini credentials automatically. To use your own key instead, add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) in the site's environment variables, scoped to Functions, and redeploy.
+
+### Other Node.js hosts
+
 For a Node.js host such as Render:
 
 - Build command: `npm install`

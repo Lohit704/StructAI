@@ -497,9 +497,11 @@ app.use((req, res, next) => {
 });
 
 // Serve ONLY the three frontend files (never the whole folder: it contains .env and server.js).
+// On Netlify these are served by the CDN from public/; these routes cover local `npm start`.
+const FRONTEND_DIR = path.join(__dirname, 'public');
 const send = (file, type) => (req, res) => {
   res.type(type);
-  res.sendFile(path.join(__dirname, file));
+  res.sendFile(path.join(FRONTEND_DIR, file));
 };
 app.get('/', send('prompt.html', 'html'));
 app.get('/prompt.html', send('prompt.html', 'html'));

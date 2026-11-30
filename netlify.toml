@@ -1,0 +1,23 @@
+[build]
+  command = "npm test"
+  publish = "public"
+
+# The Express backend handles only the API; static files come from public/.
+[server]
+  path = ["/api/*"]
+
+# Serve the app at the site root.
+[[redirects]]
+  from = "/"
+  to = "/prompt.html"
+  status = 200
+
+# Same security headers the Express server sets locally.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "microphone=(self), camera=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
