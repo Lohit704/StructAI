@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StructAI – From Chaos to Clarity. From Intent to Impact</title>
+  <meta name="description" content="StructAI uses Google Gemini to turn messy, unstructured information into structured, prioritised, actionable guidance." />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 10h14M9 16h9M9 22h14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/prompt.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="/" aria-label="StructAI home">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h14"/></svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">StructAI</span>
+          <span class="brand__tag">From Chaos to Clarity. From Intent to Impact</span>
+        </span>
+      </a>
+      <div class="topbar__actions">
+        <span class="pill pill--ai" title="Analysis is performed by Google Gemini">
+          <span class="dot" aria-hidden="true"></span> Powered by Gemini
+        </span>
+        <button type="button" class="btn btn--ghost" id="aboutBtn">About</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="eyebrow">Societal-benefit AI · Human intent → complex systems</p>
+        <h1>Turn messy, real-world information into <span class="grad">clear, prioritised action.</span></h1>
+        <p class="hero__lead">
+          People in stressful moments describe problems in scattered, incomplete ways. StructAI reads text, photos and
+          spoken descriptions with Google Gemini and returns structured facts, urgency, next steps — and what is still missing.
+        </p>
+      </div>
+    </section>
+
+    <section class="container workspace" aria-labelledby="inputHeading">
+      <div class="card input-card">
+        <div class="card__head">
+          <h2 id="inputHeading">1 · Describe the situation</h2>
+          <div class="field-inline">
+            <label for="domainSelect">Domain</label>
+            <select id="domainSelect" name="domain">
+              <option value="general">General / Civic Intelligence</option>
+              <option value="medical">Medical information</option>
+              <option value="traffic">Traffic &amp; road incidents</option>
+              <option value="disaster">Disaster &amp; emergency</option>
+              <option value="civic">Civic complaints</option>
+              <option value="news">News &amp; claim analysis</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="sampleBanner" class="banner banner--sample" role="status" hidden>
+          <strong>Sample scenario loaded.</strong> It is just example input — edit it if you like, then press
+          <em>Analyze</em> to run a real Gemini analysis.
+        </div>
+
+        <div class="sample-row" aria-label="Sample scenarios">
+          <span class="sample-row__label">Try a sample:</span>
+          <div id="sampleButtons" class="sample-row__buttons"></div>
+        </div>
+
+        <label class="sr-only" for="textInput">Describe the situation</label>
+        <div class="textarea-wrap">
+          <textarea id="textInput" rows="9" maxlength="8000"
+            placeholder="Paste or type anything: a complaint, an incident report, symptoms, a news post, a long message… messy is fine. You can also add a photo below, or use the microphone."></textarea>
+          <div class="textarea-meta">
+            <span id="charCount" aria-live="off">0 / 8000</span>
+            <button type="button" class="link-btn" id="clearBtn">Clear all</button>
+          </div>
+        </div>
+
+        <div class="input-tools">
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload an image. Click, press Enter, or drag and drop a JPG, PNG or WEBP file.">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
+            <span class="dropzone__title">Add a photo or screenshot</span>
+            <span class="dropzone__hint">Drag &amp; drop or click · JPG, PNG, WEBP · max 8 MB</span>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden />
+          </div>
+
+          <div class="voice">
+            <button type="button" class="btn btn--voice" id="micBtn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+              <span id="micLabel">Start voice input</span>
+            </button>
+            <p id="voiceStatus" class="voice__status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div id="preview" class="preview" hidden>
+          <img id="previewImg" alt="Preview of the uploaded image" />
+          <div class="preview__info">
+            <span id="previewName" class="preview__name"></span>
+            <button type="button" class="btn btn--ghost btn--sm" id="removeImgBtn">Remove image</button>
+          </div>
+        </div>
+
+        <div id="formError" class="banner banner--error" role="alert" hidden></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn--primary btn--lg" id="analyzeBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+            <span id="analyzeLabel">Analyze with Gemini</span>
+          </button>
+          <p class="actions__note">Your input is sent to the StructAI server and then to Google Gemini for analysis. Don’t submit information you aren’t comfortable sharing.</p>
+        </div>
+      </div>
+
+      <div id="loading" class="card loading" role="status" aria-live="polite" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loadingText" class="loading__text">Sending your input to the server…</p>
+        <p class="loading__sub">Complex inputs and images can take up to a minute.</p>
+      </div>
+
+      <div id="errorCard" class="card error-card" role="alert" hidden>
+        <h2>Analysis could not be completed</h2>
+        <p id="errorText"></p>
+        <button type="button" class="btn btn--primary" id="retryBtn">Try again</button>
+      </div>
+
+      <section id="results" class="results" aria-labelledby="resultsHeading" hidden>
+        <div class="results__head">
+          <h2 id="resultsHeading">2 · Your structured analysis</h2>
+          <div class="results__tools">
+            <button type="button" class="btn btn--ghost btn--sm" id="copyBtn">Copy report</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="downloadTxtBtn">Download .txt</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="downloadJsonBtn">Download .json</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="printBtn">Print</button>
+            <button type="button" class="btn btn--primary btn--sm" id="againBtn">Analyze another input</button>
+          </div>
+        </div>
+        <p id="resultsMeta" class="results__meta"></p>
+        <div id="resultsBody" class="results__body"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p><strong>StructAI</strong> · From Chaos to Clarity. From Intent to Impact</p>
+      <p class="footer__note">AI-generated, preliminary and may contain errors. Not a substitute for professional, medical, legal or emergency advice. In an emergency, contact your local emergency services.</p>
+    </div>
+  </footer>
+
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About StructAI</h2>
+    <p>StructAI is a Gemini-powered bridge between human intent and complex systems. It accepts unstructured text, photos and speech, then returns structured facts, severity, recommended actions, warnings and missing information.</p>
+    <ul>
+      <li>Every analysis is a live request to Google Gemini — nothing is pre-written.</li>
+      <li>Severity and confidence are the model’s preliminary, self-reported estimates, not verified findings.</li>
+      <li>StructAI cannot contact emergency services, authorities or doctors, and cannot verify facts live.</li>
+      <li>Your API key never reaches the browser; the browser only talks to this server.</li>
+    </ul>
+    <form method="dialog"><button class="btn btn--primary" autofocus>Close</button></form>
+  </dialog>
+
+  <script src="/prompt.js"></script>
+</body>
+</html>
