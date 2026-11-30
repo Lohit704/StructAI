@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --check server.js && node --check prompt.js"
+    "test": "node --check server.js && node --check public/prompt.js"
   },
   "engines": {
     "node": ">=18"
@@ -14,6 +14,7 @@
   "license": "MIT",
   "dependencies": {
     "@google/genai": "^1.0.0",
+    "@netlify/server": "^0.1.6",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "multer": "^2.0.0"
